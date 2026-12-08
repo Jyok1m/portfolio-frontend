@@ -16,6 +16,8 @@ RUN npm install -g serve@14.2.8
 
 COPY --from=build /app/dist /app
 
+ENV NO_UPDATE_CHECK=1
+
 USER node
 
 EXPOSE 3000
