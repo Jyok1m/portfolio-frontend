@@ -1,6 +1,6 @@
 # Deploiement
 
-`compose.yaml` decrit le service `portfolio` : fichiers statiques servis par `serve` sur le port 3000 du reseau interne. Aucun port n'est publie : un reverse proxy joint le service par son alias `portfolio`.
+`compose.yaml` decrit le service `portfolio` : fichiers statiques servis par `serve` sur le port 3000 du reseau interne. Aucun port n'est publie : un reverse proxy joint le service par son alias `portfolio.traefik.internal`.
 
 ## Variables
 
@@ -13,7 +13,7 @@ Les valeurs concretes (image deployee, domaines) vivent dans le depot d'environn
 
 ## Reseau externe
 
-Le reseau `${PROXY_NETWORK}` doit exister avant le deploiement (il est cree par le role du reverse proxy). Le service y est joignable par l'alias `portfolio`, sur le port 3000.
+Le reseau `${PROXY_NETWORK}` doit exister avant le deploiement (il est cree par le role du reverse proxy). Le service y est joignable par l'alias `portfolio.traefik.internal` (TLD reserve, jamais resolu hors de Docker), sur le port 3000. La route du reverse proxy doit viser `http://portfolio.traefik.internal:3000`.
 
 ## Profil d'execution
 

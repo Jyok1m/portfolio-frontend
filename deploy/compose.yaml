@@ -26,7 +26,7 @@ services:
     networks:
       proxy:
         aliases:
-          - portfolio
+          - portfolio.traefik.internal
 
 networks:
   proxy:
